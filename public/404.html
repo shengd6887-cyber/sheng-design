@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <title>聖設計室內裝修</title>
+    <script>
+      (function () {
+        var prefix = '/sheng-design';
+        var path = location.pathname;
+        if (path.indexOf(prefix) === 0) {
+          path = path.slice(prefix.length);
+        }
+        path = path.replace(/^\/+/, '');
+        var hashPath = path ? '#/' + path : '#/';
+        var search = location.search || '';
+        location.replace(prefix + '/' + search + hashPath);
+      })();
+    </script>
+  </head>
+  <body></body>
+</html>
