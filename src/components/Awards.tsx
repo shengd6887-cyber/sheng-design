@@ -2,6 +2,7 @@ import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from
 import React, { useState, useRef } from 'react';
 import { AWARDS } from '../constants';
 import { cn } from '../lib/utils';
+import { cdn, cdnSrcSet } from '../lib/images';
 
 export default function Awards() {
   const [selectedAward, setSelectedAward] = useState<string | null>(null);
@@ -66,6 +67,7 @@ export default function Awards() {
         <motion.div 
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
           className="text-center max-w-3xl mx-auto mb-64"
         >
           <p className="text-lg md:text-xl text-white/80 font-serif leading-relaxed mb-12 tracking-wide">
@@ -84,6 +86,7 @@ export default function Awards() {
           <motion.div 
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
             className="space-y-8"
           >
             <div className="space-y-4">
@@ -113,6 +116,7 @@ export default function Awards() {
                 key={idx}
                 initial={{ opacity: 0, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
                 className="group flex items-center justify-between py-6 border-b border-white/5 hover:border-gold-muted/30 transition-colors"
               >
@@ -160,6 +164,7 @@ function ImageWithGlow({ src, alt }: { src: string, alt: string }) {
       ref={containerRef}
       initial={{ opacity: 0, x: -30 }}
       whileInView={{ opacity: 1, x: 0 }}
+      viewport={{ once: true }}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       className="relative aspect-square group cursor-pointer"
@@ -177,8 +182,12 @@ function ImageWithGlow({ src, alt }: { src: string, alt: string }) {
       />
 
       <img 
-        src={src} 
+        src={cdn(src, 1200)}
+        srcSet={cdnSrcSet(src, [800, 1200, 1600])}
+        sizes="(max-width: 768px) 100vw, 50vw"
         alt={alt} 
+        loading="lazy"
+        decoding="async"
         className="relative z-10 w-full h-full object-cover transition-all duration-1000 rounded-2xl shadow-2xl"
         referrerPolicy="no-referrer"
       />
@@ -194,6 +203,7 @@ function AwardNiche({ award, index }: { award: any, index: number, key?: any }) 
     <motion.div 
       initial={{ opacity: 0, scale: 0.8, y: 50 }}
       whileInView={{ opacity: 1, scale: 1, y: 0 }}
+      viewport={{ once: true }}
       transition={{ 
         type: "spring",
         stiffness: 100,
@@ -214,8 +224,12 @@ function AwardNiche({ award, index }: { award: any, index: number, key?: any }) 
         <div className="relative z-10 w-full flex flex-col items-center">
           <div className="w-16 h-16 md:w-24 md:h-24 mb-6 md:mb-12">
             <img 
-              src={award.icon} 
+              src={cdn(award.icon, 256)}
               alt={award.title}
+              width={96}
+              height={96}
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-contain grayscale brightness-50 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-700"
               referrerPolicy="no-referrer"
             />

@@ -44,13 +44,14 @@ export default function Process() {
   return (
     <section id="process" className="py-32 px-6 md:px-12 bg-rock-black relative overflow-hidden">
       {/* Background Decor */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[600px] border-[1px] border-white/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-[600px] border-[1px] border-white/5 rounded-full pointer-events-none opacity-70" />
       
       <div className="max-w-7xl mx-auto relative z-10">
         <div className="flex flex-col md:flex-row justify-between items-end mb-24 gap-8">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 60, damping: 20 }}
           >
             <p className="text-[10px] tracking-[0.5em] text-gold-muted mb-4 uppercase">Sequence of Prologue</p>
@@ -59,6 +60,7 @@ export default function Process() {
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 60, damping: 20, delay: 0.2 }}
             className="text-xs text-velvet-gray/40 tracking-[0.2em] max-w-sm uppercase leading-relaxed text-right"
           >
@@ -72,6 +74,7 @@ export default function Process() {
               key={step.id}
               initial={{ opacity: 0, y: 60, scale: 0.9 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
+              viewport={{ once: true }}
               whileHover={{ y: -15, scale: 1.05 }}
               transition={{ 
                 type: "spring", 
@@ -115,6 +118,7 @@ export default function Process() {
       <motion.div 
         initial={{ opacity: 0, y: 100 }}
         whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
         transition={{ type: "spring", stiffness: 30, damping: 20 }}
         className="absolute -bottom-24 left-0 w-full overflow-hidden pointer-events-none opacity-5"
       >

@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { PROJECTS } from '../constants';
 import { Project } from '../types';
 import { cn } from '../lib/utils';
+import { cdn, cdnSrcSet } from '../lib/images';
 import { X, ArrowRight, Play } from 'lucide-react';
 
 export default function Portfolio() {
@@ -67,8 +68,12 @@ export default function Portfolio() {
                 )}
               >
                 <img 
-                  src={project.image} 
+                  src={cdn(project.image, 1200)}
+                  srcSet={cdnSrcSet(project.image, [600, 1200, 1600])}
+                  sizes="(max-width: 768px) 100vw, 50vw"
                   alt={project.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-1000"
                   referrerPolicy="no-referrer"
                 />
@@ -115,8 +120,12 @@ export default function Portfolio() {
             className="relative aspect-square md:aspect-[4/5] overflow-hidden bg-white/5 rounded-[60%_40%_70%_30%/40%_50%_30%_60%] cursor-pointer group"
           >
             <img 
-              src={PROJECTS[2].image} 
+              src={cdn(PROJECTS[2].image, 1400)}
+              srcSet={cdnSrcSet(PROJECTS[2].image, [800, 1400, 2000])}
+              sizes="(max-width: 768px) 100vw, 60vw"
               alt="Masterpiece"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover grayscale brightness-75 group-hover:grayscale-0 group-hover:brightness-100 transition-all duration-[2s]"
               referrerPolicy="no-referrer"
             />
@@ -169,8 +178,12 @@ export default function Portfolio() {
             >
               <div className="aspect-square overflow-hidden bg-white/5 rounded-[40%_60%_30%_70%/60%_30%_70%_40%] mb-8 border border-white/5 group-hover:border-champagne-gold/20 transition-all duration-700">
                 <img 
-                  src={`${item.img}?auto=format&fit=crop&q=80&w=600`} 
+                  src={cdn(item.img, 800)}
+                  srcSet={cdnSrcSet(item.img, [400, 800])}
+                  sizes="(max-width: 768px) 50vw, 25vw"
                   alt="Snapshot"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-full object-cover grayscale opacity-50 group-hover:scale-110 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700"
                   referrerPolicy="no-referrer"
                 />
@@ -188,12 +201,15 @@ export default function Portfolio() {
         <motion.div 
           initial={{ scale: 1.2, opacity: 0 }}
           whileInView={{ scale: 1, opacity: 1 }}
+          viewport={{ once: true }}
           transition={{ duration: 2 }}
           className="absolute inset-0 z-0 brightness-50"
         >
           <img 
-            src={PROJECTS[3].image} 
+            src={cdn(PROJECTS[3].image, 1200)}
             alt="Background" 
+            loading="lazy"
+            decoding="async"
             className="w-full h-full object-cover blur-[2px] opacity-60"
             referrerPolicy="no-referrer"
           />
@@ -209,8 +225,12 @@ export default function Portfolio() {
           {/* HD Clear View Portal */}
           <div className="absolute inset-0 z-0">
             <img 
-              src={PROJECTS[3].image} 
+              src={cdn(PROJECTS[3].image, 1600)}
+              srcSet={cdnSrcSet(PROJECTS[3].image, [800, 1600])}
+              sizes="(max-width: 768px) 100vw, 80vw"
               alt="Clear view" 
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover opacity-90 group-hover:scale-105 transition-transform duration-[3s] ease-out shadow-inner"
               referrerPolicy="no-referrer"
             />
@@ -261,6 +281,7 @@ export default function Portfolio() {
         <motion.div 
           initial={{ opacity: 0, x: 100 }}
           whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
           className="w-full md:w-3/5"
           onClick={() => setSelectedProject(PROJECTS[4])}
         >
@@ -269,8 +290,12 @@ export default function Portfolio() {
             className="relative aspect-square md:aspect-[4/3] overflow-hidden bg-white/5 rounded-[40%_60%_30%_70%/60%_30%_70%_40%] cursor-pointer group shadow-2xl"
           >
             <img 
-              src={PROJECTS[4].image} 
+              src={cdn(PROJECTS[4].image, 1400)}
+              srcSet={cdnSrcSet(PROJECTS[4].image, [800, 1400, 2000])}
+              sizes="(max-width: 768px) 100vw, 60vw"
               alt="Return to White"
+              loading="lazy"
+              decoding="async"
               className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-[2s]"
               referrerPolicy="no-referrer"
             />
@@ -280,6 +305,7 @@ export default function Portfolio() {
         <motion.div 
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
           className="w-full md:w-2/5 space-y-12"
         >
           <div className="space-y-4">
@@ -320,7 +346,7 @@ export default function Portfolio() {
             <div className="absolute w-[80%] h-[80%] border border-champagne-gold/5 rounded-full animate-wave [animation-delay:2s]" />
           </div>
 
-          <div className="absolute inset-0 bg-white/5 rounded-full blur-3xl animate-slow-blob opacity-30" />
+          <div className="absolute inset-0 bg-white/5 rounded-full blur-xl animate-slow-blob opacity-30" />
           
           {/* The Large Frame for the Start Button */}
           <motion.div 
@@ -331,11 +357,15 @@ export default function Portfolio() {
               whileHover={{ scale: 1.1, rotate: 180 }}
               whileTap={{ scale: 0.9 }}
               transition={{ type: "spring", stiffness: 100 }}
-              className="w-48 h-48 md:w-96 md:h-96 rounded-full border border-champagne-gold/20 flex items-center justify-center cursor-pointer bg-black/40 backdrop-blur-3xl shadow-[0_0_100px_rgba(212,175,55,0.1)] group-hover:border-champagne-gold/50 transition-all duration-1000 overflow-hidden relative"
+              className="w-48 h-48 md:w-96 md:h-96 rounded-full border border-champagne-gold/20 flex items-center justify-center cursor-pointer bg-black/50 backdrop-blur-sm shadow-[0_0_100px_rgba(212,175,55,0.1)] group-hover:border-champagne-gold/50 transition-all duration-1000 overflow-hidden relative"
             >
               <img 
-                src="https://res.cloudinary.com/dphzmc5xy/image/upload/v1777458125/IMG_0748_liszix.jpg"
+                src={cdn("https://res.cloudinary.com/dphzmc5xy/image/upload/v1777458125/IMG_0748_liszix.jpg", 900)}
+                srcSet={cdnSrcSet("https://res.cloudinary.com/dphzmc5xy/image/upload/v1777458125/IMG_0748_liszix.jpg", [500, 900])}
+                sizes="(max-width: 768px) 12rem, 24rem"
                 alt="Manifesto"
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-all duration-1000"
                 referrerPolicy="no-referrer"
               />
@@ -355,6 +385,7 @@ export default function Portfolio() {
             <motion.div 
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
               transition={{ delay: 0.5 }}
               className="flex items-center gap-8 pt-12"
             >
@@ -469,8 +500,12 @@ function GalleryModal({ project, onClose }: { project: Project, onClose: () => v
               )}
             >
               <img 
-                src={img} 
+                src={cdn(img, 1400)}
+                srcSet={cdnSrcSet(img, [800, 1400, 2000])}
+                sizes="(max-width: 768px) 100vw, 50vw"
                 alt={`${project.title} ${idx + 1}`} 
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover grayscale opacity-80 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105 transition-all duration-[2s] ease-out"
                 referrerPolicy="no-referrer"
               />
@@ -482,6 +517,7 @@ function GalleryModal({ project, onClose }: { project: Project, onClose: () => v
         <motion.div 
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
           transition={{ duration: 2 }}
           className="mt-64 text-center space-y-8"
         >

@@ -30,6 +30,7 @@ export default function StudioTool() {
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
           className="space-y-4 text-center"
         >
           <h2 className="text-5xl font-serif tracking-widest text-champagne-gold">創之域</h2>
@@ -42,6 +43,7 @@ export default function StudioTool() {
         <motion.div 
           initial={{ opacity: 0, scale: 0.9, y: 30 }}
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
+          viewport={{ once: true }}
           transition={{ type: "spring", stiffness: 80, damping: 15, mass: 1.2 }}
           className="w-full space-y-8 md:space-y-10 glass-panel p-6 sm:p-10 md:p-16 rounded-[2rem] md:rounded-[40%_60%_70%_30%/40%_50%_60%_50%] border border-white/5 shadow-2xl"
         >

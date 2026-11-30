@@ -91,8 +91,8 @@ export default function Contact() {
     <section id="contact" className="relative bg-rock-black py-32 px-6 md:px-12 lg:px-24 overflow-hidden border-t border-white/5">
       {/* Decorative ultra-premium background elements */}
       <div className="absolute inset-0 z-0 pointer-events-none opacity-40">
-        <div className="absolute top-[10%] left-[-20%] w-[60vw] h-[60vw] rounded-full bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.06)_0%,transparent_70%)] filter blur-3xl" />
-        <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-[radial-gradient(circle_at_center,rgba(191,163,126,0.07)_0%,transparent_70%)] filter blur-3xl" />
+        <div className="absolute top-[10%] left-[-20%] w-[60vw] h-[60vw] rounded-full bg-[radial-gradient(circle_at_center,rgba(212,175,55,0.10)_0%,transparent_70%)]" />
+        <div className="absolute bottom-[-10%] right-[-10%] w-[50vw] h-[50vw] rounded-full bg-[radial-gradient(circle_at_center,rgba(191,163,126,0.11)_0%,transparent_70%)]" />
         
         {/* Architectural subtle grid lines */}
         <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:4rem_4rem]" />
@@ -108,7 +108,7 @@ export default function Contact() {
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             whileInView={{ opacity: 0.6, y: 0 }}
-            viewport={{ once: true }}
+           viewport={{ once: true }}
             transition={{ duration: 0.8 }}
             className="flex items-center justify-center gap-3"
           >
@@ -123,7 +123,7 @@ export default function Contact() {
             <motion.h2 
               initial={{ opacity: 0, scale: 0.95, y: 35 }}
               whileInView={{ opacity: 1, scale: 1, y: 0 }}
-              viewport={{ once: true }}
+             viewport={{ once: true }}
               transition={{ type: "spring", stiffness: 80, damping: 14 }}
               className="text-5xl md:text-6xl font-serif text-white tracking-[0.35em] uppercase font-light leading-tight"
             >
@@ -132,7 +132,7 @@ export default function Contact() {
             <motion.p
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 0.35 }}
-              viewport={{ once: true }}
+             viewport={{ once: true }}
               transition={{ delay: 0.2, duration: 1 }}
               className="text-[9px] font-mono tracking-[0.3em] uppercase text-white"
             >
@@ -143,7 +143,7 @@ export default function Contact() {
           <motion.div 
             initial={{ opacity: 0, width: 0 }}
             whileInView={{ opacity: 1, width: "160px" }}
-            viewport={{ once: true }}
+           viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 40, damping: 15, delay: 0.3 }}
             className="h-[1px] bg-gradient-to-r from-transparent via-champagne-gold/40 to-transparent mx-auto pt-1"
           />
@@ -159,7 +159,7 @@ export default function Contact() {
             <motion.div 
               initial={{ opacity: 0, x: -40, scale: 0.98 }}
               whileInView={{ opacity: 1, x: 0, scale: 1 }}
-              viewport={{ once: true }}
+             viewport={{ once: true }}
               whileHover={{ y: -6, borderColor: "rgba(212,175,55,0.25)", boxShadow: "0 30px 60px -15px rgba(0, 0, 0, 0.6)" }}
               transition={{ type: "spring", stiffness: 180, damping: 18 }}
               className="flex-1 glass-panel p-8 md:p-12 rounded-3xl border border-white/5 space-y-10 transition-all duration-500 bg-[#0d0d0d]/80 relative overflow-hidden"
@@ -242,13 +242,13 @@ export default function Contact() {
             <motion.div 
               initial={{ opacity: 0, x: -40, scale: 0.98 }}
               whileInView={{ opacity: 1, x: 0, scale: 1 }}
-              viewport={{ once: true }}
+             viewport={{ once: true }}
               whileHover={{ y: -6, borderColor: "rgba(34,197,94,0.35)", boxShadow: "0 30px 60px -15px rgba(0, 0, 0, 0.6)" }}
               transition={{ type: "spring", stiffness: 180, damping: 18, delay: 0.1 }}
               className="bg-gradient-to-br from-green-950/20 to-[#050b07] glass-panel p-8 rounded-3xl border border-green-500/10 transition-all duration-500 flex flex-col sm:flex-row items-center gap-8 relative overflow-hidden"
             >
               {/* Subtle line background element */}
-              <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full bg-green-500/5 filter blur-2xl pointer-events-none" />
+              <div className="absolute -right-10 -bottom-10 w-40 h-40 rounded-full bg-green-500/10 pointer-events-none" />
 
               {/* Stylized QR Code Frame */}
               <motion.a 
@@ -268,7 +268,11 @@ export default function Contact() {
                 
                 {/* Real Scannable QR Code */}
                 <img 
-                  src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Flin.ee%2FRt0udQe&color=22c55e&bgcolor=0c140f" 
+                  src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=https%3A%2F%2Flin.ee%2FRt0udQe&color=22c55e&bgcolor=0c140f"
+                  width={150}
+                  height={150}
+                  loading="lazy"
+                  decoding="async" 
                   alt="LINE QR Code" 
                   referrerPolicy="no-referrer"
                   className="w-full h-full object-contain"
@@ -330,7 +334,7 @@ export default function Contact() {
             <motion.div 
               initial={{ opacity: 0, y: 40, scale: 0.98 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
-              viewport={{ once: true }}
+             viewport={{ once: true }}
               whileHover={{ borderColor: "rgba(212,175,55,0.22)", boxShadow: "0 30px 60px -15px rgba(0, 0, 0, 0.5)" }}
               transition={{ type: "spring", stiffness: 150, damping: 18, delay: 0.15 }}
               className="flex-1 glass-panel p-8 md:p-12 rounded-3xl border border-white/5 transition-all duration-500 bg-[#0d0d0d]/80 relative overflow-hidden flex flex-col"
@@ -552,7 +556,7 @@ export default function Contact() {
         <motion.div 
           initial={{ opacity: 0, y: 50 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
+         viewport={{ once: true }}
           whileHover={{ borderColor: "rgba(212,175,55,0.22)", boxShadow: "0 30px 60px -15px rgba(0, 0, 0, 0.6)" }}
           transition={{ type: "spring", stiffness: 120, damping: 16 }}
           className="w-full glass-panel p-4 md:p-6 rounded-3xl border border-white/5 shadow-2xl overflow-hidden group/map transition-all duration-500 bg-[#0d0d0d]/80"

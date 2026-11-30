@@ -30,7 +30,7 @@
   }
 
   .glass-panel {
-    @apply bg-white/5 backdrop-blur-md border border-white/10;
+    @apply bg-white/[0.07] backdrop-blur-sm border border-white/10;
   }
 
   @keyframes wave {
@@ -39,9 +39,8 @@
   }
 
   @keyframes slow-blob {
-    0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg); }
-    33% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: rotate(5deg); }
-    66% { border-radius: 70% 30% 40% 60% / 30% 70% 60% 30%; transform: rotate(-5deg); }
+    0%, 100% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(8deg) scale(1.06); }
   }
 
   .animate-wave {
@@ -49,7 +48,8 @@
   }
 
   .animate-slow-blob {
-    animation: slow-blob 20s ease-in-out infinite transform-gpu;
+    animation: slow-blob 20s ease-in-out infinite;
+    will-change: transform;
   }
 }
 
@@ -69,4 +69,11 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: #D4AF37;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-wave,
+  .animate-slow-blob {
+    animation: none;
+  }
 }

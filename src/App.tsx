@@ -1,4 +1,4 @@
-import { motion, AnimatePresence } from 'motion/react';
+import { motion, AnimatePresence, useMotionValue, useSpring, useTransform, useReducedMotion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Instagram, Facebook } from 'lucide-react';
 import { Routes, Route, useLocation } from 'react-router-dom';
@@ -18,41 +18,55 @@ function ScrollToTop() {
   return null;
 }
 
+function CustomCursor() {
+  const reduceMotion = useReducedMotion();
+  const rawX = useMotionValue(-100);
+  const rawY = useMotionValue(-100);
+  const ringX = useSpring(useTransform(rawX, (v) => v - 16), { damping: 25, stiffness: 200, mass: 0.5 });
+  const ringY = useSpring(useTransform(rawY, (v) => v - 16), { damping: 25, stiffness: 200, mass: 0.5 });
+  const dotX = useSpring(useTransform(rawX, (v) => v - 4), { damping: 35, stiffness: 300, mass: 0.2 });
+  const dotY = useSpring(useTransform(rawY, (v) => v - 4), { damping: 35, stiffness: 300, mass: 0.2 });
+
+  useEffect(() => {
+    if (reduceMotion) return;
+    const onMove = (e: MouseEvent) => {
+      rawX.set(e.clientX);
+      rawY.set(e.clientY);
+    };
+    window.addEventListener('mousemove', onMove, { passive: true });
+    return () => window.removeEventListener('mousemove', onMove);
+  }, [rawX, rawY, reduceMotion]);
+
+  if (reduceMotion) return null;
+
+  return (
+    <>
+      <motion.div
+        style={{ x: ringX, y: ringY }}
+        className="fixed top-0 left-0 w-8 h-8 border border-champagne-gold rounded-full z-[100] pointer-events-none mix-blend-difference hidden md:block"
+      />
+      <motion.div
+        style={{ x: dotX, y: dotY }}
+        className="fixed top-0 left-0 w-2 h-2 bg-champagne-gold rounded-full z-[100] pointer-events-none mix-blend-difference hidden md:block"
+      />
+    </>
+  );
+}
+
 export default function App() {
-  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
   const [isLoaded, setIsLoaded] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const handleMouseMove = (e: MouseEvent) => {
-      setMousePos({ x: e.clientX, y: e.clientY });
-    };
-    window.addEventListener('mousemove', handleMouseMove);
-    
-    // Simulate loading
     const timer = setTimeout(() => setIsLoaded(true), 1500);
-    
-    return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      clearTimeout(timer);
-    };
+    return () => clearTimeout(timer);
   }, []);
 
   return (
     <div className="relative bg-rock-black min-h-screen selection:bg-champagne-gold selection:text-rock-black">
       <ScrollToTop />
       
-      {/* Custom Cursor */}
-      <motion.div 
-        animate={{ x: mousePos.x - 16, y: mousePos.y - 16 }}
-        transition={{ type: 'spring', damping: 25, stiffness: 200, mass: 0.5 }}
-        className="fixed top-0 left-0 w-8 h-8 border border-champagne-gold rounded-full z-[100] pointer-events-none mix-blend-difference hidden md:block"
-      />
-      <motion.div 
-        animate={{ x: mousePos.x - 4, y: mousePos.y - 4 }}
-        transition={{ type: 'spring', damping: 35, stiffness: 300, mass: 0.2 }}
-        className="fixed top-0 left-0 w-2 h-2 bg-champagne-gold rounded-full z-[100] pointer-events-none mix-blend-difference hidden md:block"
-      />
+      <CustomCursor />
 
       {/* Loading Screen */}
       <AnimatePresence>
